@@ -13,7 +13,7 @@ https://github.com/alxmandra/mangor/blob/main/authentication/src/app/input-user-
 
 According to the Angular documentation
 - it has *standalone: true* flag;
-- it has no module definition but in the *imports: [ReactiveFormsModule, CommonModule, HttpClientModule]* section component has everything what is required for component's life-cycle
+- it has no module definition but in the *imports: [ReactiveFormsModule, CommonModule, HttpClientModule]* section we've declared everything what is required for component's life-cycle
 - additionally in the constructor we have [injection of our service](https://github.com/alxmandra/mangor/blob/main/authentication/src/app/input-user-data-form/input-user-data-form.component.ts#L31), which communicates with back-end.
 
 And yes: few touches, which are unusual in the regular Angular development:
