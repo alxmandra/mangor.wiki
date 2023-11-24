@@ -1,0 +1,24 @@
+In the official documentation of the AngularArchitects gurus are strongly recommended to [use Angular and its router to lazy load separately compiled and deployed microfrontends](https://www.angulararchitects.io/blog/the-microfrontend-revolution-part-2-module-federation-with-angular/).
+
+But: what if we want to use only one component or few of them without whole blown functionality, which remote Angular peer provides?
+
+Why I need to pull whole jungles, if I need only one banana?
+
+The possible solution is to use [Angular Standalone components](https://angular.io/guide/standalone-components)
+
+And yes: ModuleFederation declares framework agnostic integration. So: lets experiment with React host and Angular remote.
+
+Here we have Standalone component:
+https://github.com/alxmandra/mangor/blob/main/authentication/src/app/input-user-data-form/input-user-data-form.component.ts
+
+According to the Angular documentation
+- it has *standalone: true* flag;
+- it has no module definition but in the *imports: [ReactiveFormsModule, CommonModule, HttpClientModule]* section component has everything what is required for component's life-cycle
+- additionally in the constructor we have [injection of our service](https://github.com/alxmandra/mangor/blob/main/authentication/src/app/input-user-data-form/input-user-data-form.component.ts#L31), which communicates with back-end.
+
+And yes: few touches, which are unusual in the regular Angular development:
+- if you noticed - we need to worry about [changes detection](https://github.com/alxmandra/mangor/blob/main/authentication/src/app/input-user-data-form/input-user-data-form.component.ts#L73) which is usually done by internal mechanism of the Angular. But hey! We remember, that our host might not be Angular at all - right? ;) We will comeback to the Zone.js soon - but with just few words.
+- For purposes of the normal compile flow we can import the component to the app.module and add it to the routing. But, actually, it plays no major role since we have "standalone" in mind.
+
+Now we are ready to publish our component. In the webpack.config we have added section for [module federation](https://github.com/alxmandra/mangor/blob/main/authentication/webpack.config.js#L33) with couple components, which we want to expose.
+
