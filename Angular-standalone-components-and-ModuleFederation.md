@@ -22,3 +22,11 @@ And yes: few touches, which are unusual in the regular Angular development:
 
 Now we are ready to publish our component. In the webpack.config we have added section for [module federation](https://github.com/alxmandra/mangor/blob/main/authentication/webpack.config.js#L33) with couple components, which we want to expose.
 
+Brief explanation: our angular server, during runtime, will publish and make available file "remoteEntry.js", containing compiled code for our exposed components:
+
+![remoteEntry](https://github.com/alxmandra/mangor/assets/22781341/5cf0541f-d81c-44f6-8edd-1c84499be2f4)
+
+And we will be accessing those components on the host:
+[in the config, as way to communicate](https://github.com/alxmandra/mangor/blob/main/web/craco.config.js#L23)
+
+And in the code, when we'll be [explicitly using it](https://github.com/alxmandra/mangor/blob/main/web/src/components/foreign_modules/auth_from_angular.tsx#L3)
